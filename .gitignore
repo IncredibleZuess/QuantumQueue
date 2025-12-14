@@ -226,3 +226,8 @@ ExampleTable.png
 *.swp
 *.swo
 *~
+
+
+# Added by cargo
+
+/target

@@ -1,0 +1,59 @@
+[package]
+name = "quantum_queue"
+version = "0.1.0"
+edition = "2021"
+authors = ["Your Name <your.email@example.com>"]
+description = "CPU Scheduling & Page Replacement Practice Application in Rust"
+license = "MIT"
+
+[dependencies]
+# GUI Framework - Choose one based on your preference
+# Option 1: egui (immediate mode, cross-platform, pure Rust)
+eframe = "0.27"
+egui = "0.27"
+egui_extras = "0.27"
+
+# Option 2: Uncomment for iced (elm-inspired, declarative)
+# iced = { version = "0.12", features = ["tokio", "debug"] }
+
+# Option 3: Uncomment for slint (declarative UI with custom language)
+# slint = "1.5"
+
+# Serialization for themes and settings
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Utilities
+chrono = "0.4"
+rand = "0.8"
+thiserror = "1.0"
+anyhow = "1.0"
+
+# Logging
+log = "0.4"
+env_logger = "0.11"
+
+# Configuration
+config = "0.14"
+dirs = "5.0"
+
+[dev-dependencies]
+criterion = "0.5"
+
+[[bench]]
+name = "scheduling_benchmarks"
+harness = false
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+
+[lib]
+name = "quantum_queue"
+path = "src/lib.rs"
+
+[[bin]]
+name = "quantum_queue"
+path = "src/main.rs"
